@@ -1,12 +1,10 @@
-In order bring voice control to your Salesforce world via this Amazon Echo Skill you will need...
+In order **bring voice control to your Salesforce world** via this Amazon Echo Skill you will need...
 
 - **Salesforce Login**. It is recommended you get familiar with this process through a free [Salesforce Developer Edition account](https://developer.salesforce.com/signup). The org you use will contain the Salesforce Flows that drive the conversations and capabilities you configure.
 
 - **Amazon Login** You can use your personal Amazon login, however you will need to connect this login with Amazon's [EC2](https://aws.amazon.com/ec2/) and [Developer services](http://dev.amazonappservices.com/). You may want to signup to Amazon with a developer email if you want to keep the two separate.
 
 - **Amazon Echo Device** You will of course want to ideally experience this integration through an actual [Amazon Echo](https://www.amazon.com/Amazon-Echo-Bluetooth-Speaker-with-WiFi-Alexa/dp/B00X4WHP5E) device! However if that is not possible or you do not have one yet, it is possible to complete this configuration and **test through speaking through your computer** using [EchoSim](https://echosim.io/welcome). Once your up and running you can easily connect your Amazon Echo device to the Amazon account you used here.
-
-**IMPORTANT NOTE:** This skill is not currently listed on the **Amazon Skill Marketplace**. The steps included here are purely to allow you to try out the sample code shared in this repository as an Amazon Skill Developer. You do not need to have development coding skills, but the ability to follow technical steps is required. You take on full responsibility for the use of this sample code with your Salesforce org.
 
 Salesforce Configuration
 ------------------------
@@ -29,14 +27,69 @@ Salesforce Configuration
         Access your basic information
         Perform requests on your behalf at anytime
 
-    2.4. Save and note down the values of the **Consumer Key** and **Consumer Secret** fields for later
+    2.4. Save and note down the values of the **Consumer Key** and **Consumer Secret** fields for use later
 
 3. Deploy the sample Flows. 
 
     * Deploy the [example Sample Visual Flows](https://github.com/financialforcedev/alexa-salesforce-flow-skill-examples) and return to these steps to continue.
 
+Preparing the NodeJS Code
+-------------------------
+
+1. [Download the code](https://github.com/financialforcedev/alexa-salesforce-flow-skill/archive/master.zip) from this repository.
+
+2. Open the **index.js** file in your favourite text editor.
+
+3. Locate these lines and update with your Salesforce **user name**, **password** and **token**.
+
+    ~~~
+    /**
+     * Login to your Salesforce org
+     */
+    var USER_NAME = "";
+    var PASSWORD = "";
+    ~~~
+
+4. Locate these lines and update with the **Consumer Key** and **Consumer Secret**
+
+    ~~~
+    // Configure a connection (Salesforce Connected App, does not need setting up over and over)
+    var org = nforce.createConnection({
+        clientId: 'yourclientid',
+        clientSecret: 'yoursecret',
+        redirectUri: 'http://localhost:3000/oauth/_callback',
+        mode: 'single'
+    });
+    ~~~
+
+5. Zip up the **index.js**, **AlexaSkill.js**, **node_modules** folder into a zip file, the name is not important. The files and the folder all must be in the root of the zip file.
+
 Deploying the NodeJS Code
 -------------------------
+
+1. Login to Amazon AWS Console.
+
+    - You will need to provide credit card details so that Amazon can charge you if you go beyond their free tier services. We will be deploying a single **Lambda** service. For testing and demonstration purposes it is unlikely you will exceed the free tier allowance. For more details see this [page](https://aws.amazon.com/lambda/pricing/).
+
+2. Go to the [Lambda services](https://console.aws.amazon.com/lambda/home) page.
+
+3. Creating an **AWS Lambda Function** for a Custom Skill.
+
+    3.1. Review the overview and general steps for creating a [Creating an AWS Lambda Function for a Custom Skill](https://developer.amazon.com/public/solutions/alexa/alexa-skills-kit/docs/developing-an-alexa-skill-as-a-lambda-function)
+
+    3.1. Click the region drop-down in the upper-right corner of the console and select **US East (N. Virginia)**
+
+    3.2. If you have no Lambda functions yet, click **Get Started Now**. Otherwise, click **Create a Lambda Function**.
+
+    3.3. Click the "Skip" button on the "Select blueprint" page.
+
+    3.4. Select "Alexa Skills Kit" on the "Configure triggers" page.
+
+    3.5. Enter the name of your skill and select "Node JS 4.3" from the "Runtime" dropdown
+
+    3.6. Select "Upload a .ZIP file" and upload the zip file you created earlier.
+
+    3.7. Select "lambda_basic_execution" from the *Existing role" drop down.
 
 Setting up your Amazon Alexa Skill
 ----------------------------------
