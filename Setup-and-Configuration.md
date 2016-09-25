@@ -117,7 +117,7 @@ Setting up your Amazon Alexa Skill
 
 2. Click the **Alexa** tab and click **Get Started**
 
-3. Click *Add New Skill**
+3. Click **Add New Skill**
 
 4. Enter an appropriate **Name** and **Invocation Name**, for example **Jarvis** and click **Next**.
 
