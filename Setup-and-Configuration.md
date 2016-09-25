@@ -1,10 +1,19 @@
-In order **bring voice control to your Salesforce world** via this Amazon Echo Skill you will need...
+Overview
+========
 
-- **Salesforce Login**. It is recommended you get familiar with this process through a free [Salesforce Developer Edition account](https://developer.salesforce.com/signup). The org you use will contain the Salesforce Flows that drive the conversations and capabilities you configure.
+In order **bring voice control to your Salesforce world** via this **Amazon Echo Skill** you will need...
 
-- **Amazon Login** You can use your personal Amazon login, however you will need to connect this login with Amazon's [EC2](https://aws.amazon.com/ec2/) and [Developer services](http://dev.amazonappservices.com/). You may want to signup to Amazon with a developer email if you want to keep the two separate.
+- **Salesforce Login**. 
 
-- **Amazon Echo Device** You will of course want to ideally experience this integration through an actual [Amazon Echo](https://www.amazon.com/Amazon-Echo-Bluetooth-Speaker-with-WiFi-Alexa/dp/B00X4WHP5E) device! However if that is not possible or you do not have one yet, it is possible to complete this configuration and **test through speaking through your computer** using [EchoSim](https://echosim.io/welcome). Once your up and running you can easily connect your Amazon Echo device to the Amazon account you used here.
+    It is recommended you get familiar with this process through a free [Salesforce Developer Edition account](https://developer.salesforce.com/signup). The org you use will contain the Salesforce Flows that drive the conversations and capabilities you configure.
+
+- **Amazon Login** 
+
+    You can use your personal Amazon login, however you will need to connect this login with Amazon's [EC2](https://aws.amazon.com/ec2/) and [Developer services](http://dev.amazonappservices.com/). You may want to signup to Amazon with a developer email if you want to keep the two separate.
+
+- **Amazon Echo Device** or **Testing Tooling**
+
+    You will of course want to ideally experience this integration through an actual [Amazon Echo](https://www.amazon.com/Amazon-Echo-Bluetooth-Speaker-with-WiFi-Alexa/dp/B00X4WHP5E) device! However if that is not possible or you do not have one yet, it is possible to complete this configuration and **test through speaking through your computer** using [EchoSim](https://echosim.io/welcome). Once your up and running you can easily connect your Amazon Echo device to the Amazon account you used here.
 
 Salesforce Configuration
 ------------------------
@@ -67,9 +76,9 @@ Preparing the NodeJS Code
 Deploying the NodeJS Code
 -------------------------
 
-1. Login to Amazon AWS Console.
+1. Login to [Amazon AWS Console](https://console.aws.amazon.com/console/home).
 
-    - You will need to provide credit card details so that Amazon can charge you if you go beyond their free tier services. We will be deploying a single **Lambda** service. For testing and demonstration purposes it is unlikely you will exceed the free tier allowance. For more details see this [page](https://aws.amazon.com/lambda/pricing/).
+    - For a new login you will need to provide credit card details so that Amazon can charge you if you go beyond their free tier services. We will be deploying a single **Lambda** service. For testing and demonstration purposes it is unlikely you will exceed the free tier allowance. For more details see this [page](https://aws.amazon.com/lambda/pricing/).
 
 2. Go to the [Lambda services](https://console.aws.amazon.com/lambda/home) page.
 
@@ -87,21 +96,51 @@ Deploying the NodeJS Code
 
     3.6. Select **Upload a .ZIP file** and upload the zip file you created earlier.
 
-    3.7. Select **Create a custom role** from the **Role** drop down. This will open a new tab, select **Create a new IAM Role** and click **Allow**, the tab will close.
+    3.7. Select **Create a custom role** from the **Role** drop down.
 
-    3.8. Select **Choose existing role** from the **Role** drop down and select the role you just created, for example **lambda_basic_extension**.
+    3.8. This will open a new tab, select **Create a new IAM Role** and click **Allow**, the tab will then close.
 
-    3.9. In the **Advanced Settings** section, enter **8** in the **Timeout sec** field. This will give Salesforce enough time to respond after idle periods. If you still get issues increase it further.
+    3.9. Select **Choose existing role** from the **Role** drop down and select the role you just created.
 
-    3.10. Click **Next** and then **Create function**.
+    3.10. In the **Advanced Settings** section, enter **10** in the **Timeout sec** field. 
 
-    3.11. Click the **Functions** sidebar link to display your new function and click on it.
+    3.11. Click **Next** and then click **Create function**.
 
-    3.12. Note your functions **ARN identifier** shown in the top right. It should look something like this...
+    3.12. Click the **Functions** sidebar link to display your new function.
 
-        arn:aws:lambda:us-east-1:124452422366:function:Friday
+    3.13. Click your function to determine its **ARN identifier** and note it down for later.
 
 Setting up your Amazon Alexa Skill
 ----------------------------------
 
+1. Login to the [Amazon Developer Portal](http://dev.amazonappservices.com/)
 
+2. Click the **Alexa** tab and click **Get Started**
+
+3. Click *Add New Skill**
+
+4. Enter an appropriate **Name** and **Invocation Name**, for example **Jarvis** and click **Next**.
+
+5. Paste the contents of the **intentschema.json** file from the [examples repository](https://github.com/financialforcedev/alexa-salesforce-flow-skill-examples) into the **Intent Schema** field.
+
+6. Paste the contents of the **sampleutterances.txt** file from the [examples repository](https://github.com/financialforcedev/alexa-salesforce-flow-skill-examples) into the **Sample Utterances** field.
+
+6. Click **Next** and paste in your **ARN identifier** captured earlier, then click **Next** again.
+
+7. Test your Alexa Skill by pasting in the phrase below and you should receive the response "Hello Tony from Salesforce Flow"
+
+    ~~~
+    My Name is Tony
+    ~~~
+
+8. You can also test your Alexa Skill by using your spoken voice using [EchoSim.io](https://echosim.io/).
+
+9. Once your done testing, **login to your Amazon account** using the **Amazon Echo companion app for your Amazon Echo**.
+
+10. Speak to your Amazon Echo the following test phrase from above.
+
+    ~~~
+    Ask Jarvis, My Name is Tony
+    ~~~
+
+11. Refer to the [README file](https://github.com/financialforcedev/alexa-salesforce-flow-skill/blob/master/README.md) for articles on how to create your own phrases and responses using Flow.
