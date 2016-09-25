@@ -1,9 +1,9 @@
 Overview
 ========
 
-In order **bring voice control to your Salesforce world** via this **Amazon Echo Skill** you will need...
+To **bring voice control to your Salesforce world** using this **Amazon Alexa Skill**, you will need.
 
-- **Salesforce Login**. 
+- **Salesforce Login** 
 
     It is recommended you get familiar with this process through a free [Salesforce Developer Edition account](https://developer.salesforce.com/signup). The org you use will contain the Salesforce Flows that drive the conversations and capabilities you configure.
 
@@ -49,7 +49,7 @@ Preparing the NodeJS Code
 
 2. Open the **index.js** file in your favourite text editor.
 
-3. Locate these lines and update with your Salesforce **user name**, **password** and **token**.
+3. Locate these lines and update with your Salesforce **user name**, **password** and **token** (combine these).
 
     ~~~
     /**
@@ -71,7 +71,7 @@ Preparing the NodeJS Code
     });
     ~~~
 
-5. Zip up the **index.js**, **AlexaSkill.js**, **node_modules** folder into a zip file, the name is not important. The files and the folder all must be in the root of the zip file.
+5. Zip the **index.js**, **AlexaSkill.js** files and the **node_modules** folder into a zip file, the name is not important. The files and the folder must be in the root of the zip file.
 
 Deploying the NodeJS Code
 -------------------------
