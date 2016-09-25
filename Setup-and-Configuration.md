@@ -50,7 +50,7 @@ Preparing the NodeJS Code
     var PASSWORD = "";
     ~~~
 
-4. Locate these lines and update with the **Consumer Key** and **Consumer Secret**
+4. Locate these lines and update with the **yourclientid** with **Consumer Key** and and **yoursecret** with **Consumer Secret**
 
     ~~~
     // Configure a connection (Salesforce Connected App, does not need setting up over and over)
@@ -75,21 +75,31 @@ Deploying the NodeJS Code
 
 3. Creating an **AWS Lambda Function** for a Custom Skill.
 
-    3.1. Review the overview and general steps for creating a [Creating an AWS Lambda Function for a Custom Skill](https://developer.amazon.com/public/solutions/alexa/alexa-skills-kit/docs/developing-an-alexa-skill-as-a-lambda-function)
-
-    3.1. Click the region drop-down in the upper-right corner of the console and select **US East (N. Virginia)**
+    3.1. Click the **region drop-down in the upper-right corner** of the console and select **US East (N. Virginia)**
 
     3.2. If you have no Lambda functions yet, click **Get Started Now**. Otherwise, click **Create a Lambda Function**.
 
-    3.3. Click the "Skip" button on the "Select blueprint" page.
+    3.3. Click the **Skip** button on the **Select blueprint** page.
 
-    3.4. Select "Alexa Skills Kit" on the "Configure triggers" page.
+    3.4. Select **Alexa Skills Kit** on the **Configure triggers** page.
 
-    3.5. Enter the name of your skill and select "Node JS 4.3" from the "Runtime" dropdown
+    3.5. Enter the name of your skill, e.g. **Jarvis** and select **Node JS 4.3** from the **Runtime** dropdown
 
-    3.6. Select "Upload a .ZIP file" and upload the zip file you created earlier.
+    3.6. Select **Upload a .ZIP file** and upload the zip file you created earlier.
 
-    3.7. Select "lambda_basic_execution" from the *Existing role" drop down.
+    3.7. Select **Create a custom role** from the **Role** drop down. This will open a new tab, select **Create a new IAM Role** and click **Allow**, the tab will close.
+
+    3.8. Select **Choose existing role** from the **Role** drop down and select the role you just created, for example **lambda_basic_extension**.
+
+    3.9. In the **Advanced Settings** section, enter **8** in the **Timeout sec** field. This will give Salesforce enough time to respond after idle periods. If you still get issues increase it further.
+
+    3.10. Click **Next** and then **Create function**.
+
+    3.11. Click the **Functions** sidebar link to display your new function and click on it.
+
+    3.12. Note your functions **ARN identifier** shown in the top right. It should look something like this...
+
+        arn:aws:lambda:us-east-1:124452422366:function:Friday
 
 Setting up your Amazon Alexa Skill
 ----------------------------------
