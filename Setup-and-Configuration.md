@@ -140,7 +140,19 @@ Setting up your Amazon Alexa Skill
 10. Speak to your Amazon Echo the following test phrase from above.
 
     ~~~
-    Ask Jarvis, My Name is Tony
+    You: Ask Jarvis, My Name is Tony
+    Response: Hello Tony from Salesforce Flow
+    ~~~
+
+11. Speak to your Amazon Echo the following test phrases to test conversation mode.
+
+    ~~~
+    You: Ask Jarvis, About favourite things
+    Response: Tell me your favourite color?
+    You: My favourite color is Red
+    Response: What is your favourite number?
+    You: My favourite number is 42
+    Response: That is amazing my favourite colour and number is also Red and 42
     ~~~
 
 11. Refer to the [README file](https://github.com/financialforcedev/alexa-salesforce-flow-skill/blob/master/README.md) for articles on how to create your own phrases and responses using Flow.
