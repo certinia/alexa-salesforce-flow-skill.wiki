@@ -110,8 +110,8 @@ Deploying the NodeJS Code
 
     3.13. Click your function to determine its **ARN identifier** and note it down for later.
 
-Setting up your Amazon Alexa Skill
-----------------------------------
+Setting up and Testing your Amazon Alexa Skill
+----------------------------------------------
 
 1. Login to the [Amazon Developer Portal](http://dev.amazonappservices.com/)
 
