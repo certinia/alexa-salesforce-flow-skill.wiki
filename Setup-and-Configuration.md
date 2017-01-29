@@ -40,7 +40,9 @@ Salesforce Configuration
 
 3. Deploy the sample Flows. 
 
-    * Deploy the [example Sample Visual Flows](https://github.com/financialforcedev/alexa-salesforce-flow-skill-examples) and return to these steps to continue.
+    * Deploy the [example Sample Visual Flows](https://github.com/financialforcedev/alexa-salesforce-flow-skill-examples) and return to these steps to continue. 
+
+4. Activate the sample Flows, by going to Setup and Flows, activate each in turn.
 
 Preparing the NodeJS Code
 -------------------------
