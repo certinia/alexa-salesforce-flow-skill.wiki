@@ -92,7 +92,7 @@ Deploying the NodeJS Code
 
     3.3. Skip the **Select blueprint** step and click **Configure triggers** link.
 
-    3.4. Select **Alexa Skills Kit** on the **Configure triggers** page.
+    3.4. Select **Alexa Skills Kit** on the **Configure triggers** page and click **Next**.
 
     3.5. Enter the name of your skill, e.g. **Jarvis** and select **Node JS 4.3** from the **Runtime** dropdown
 
@@ -115,11 +115,11 @@ Deploying the NodeJS Code
 Setting up and Testing your Amazon Alexa Skill
 ----------------------------------------------
 
-1. Login to the [Amazon Developer Portal](http://dev.amazonappservices.com/)
+1. Login to the [Amazon Developer Portal for Alexa](https://developer.amazon.com/alexa)
 
-2. Click the **Alexa** tab and click **Get Started**
+2. Click the **Alexa Skills Kit** icon.
 
-3. Click **Add New Skill**
+3. Click **Create a skill now** then click **Add a New Skill**.
 
 4. Enter an appropriate **Name** and **Invocation Name**, for example **Jarvis** and click **Next**.
 
