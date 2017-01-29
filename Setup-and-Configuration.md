@@ -146,6 +146,8 @@ Setting up and Testing your Amazon Alexa Skill
     Response: Hello Tony from Salesforce Flow
     ~~~
 
+    **NOTE:** If your device does not recognise the invocation phrase, check the Language used during steps 5 and 6 matches the language configured with your device via the companion app.
+
 11. Speak to your Amazon Echo the following test phrases to test conversation mode.
 
     ~~~
