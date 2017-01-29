@@ -90,7 +90,7 @@ Deploying the NodeJS Code
 
     3.2. If you have no Lambda functions yet, click **Get Started Now**. Otherwise, click **Create a Lambda Function**.
 
-    3.3. Click the **Skip** button on the **Select blueprint** page.
+    3.3. Skip the **Select blueprint** step and click **Configure triggers** link.
 
     3.4. Select **Alexa Skills Kit** on the **Configure triggers** page.
 
